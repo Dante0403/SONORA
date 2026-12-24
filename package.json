@@ -1,0 +1,66 @@
+{
+  "name": "sonora",
+  "productName": "SONORA",
+  "version": "1.0.0",
+  "description": "A premium desktop music player with immersive audio visualizations and synchronized lyrics.",
+  "author": "Rajat Bhandare",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "node electron/dev.js",
+    "build": "vite build",
+    "test": "node --test verify/import.test.js verify/store.test.js verify/main.test.js verify/media.test.js verify/window-report.test.js verify/library.test.js verify/refresh.test.js verify/tags.test.js verify/queue.test.js verify/branding.test.js verify/phase3.test.js",
+    "start": "vite build && electron .",
+    "test:mp3": "node verify/mp3-playback.js",
+    "dist": "vite build && node scripts/notices.js && electron-builder --win",
+    "notices": "node scripts/notices.js"
+  },
+  "dependencies": {
+    "music-metadata": "^13.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.5"
+  },
+  "build": {
+    "appId": "com.rajatbhandare.sonora",
+    "productName": "SONORA",
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json",
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.txt"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "SONORA Setup ${version}.${ext}"
+    },
+    "extraFiles": [
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.txt"
+    ],
+    "portable": {
+      "artifactName": "SONORA ${version} Portable.${ext}"
+    }
+  }
+}

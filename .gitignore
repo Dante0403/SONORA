@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+.env*
+*.log
+*.mp3
+!verify/fixtures/tone30.mp3
+verify-*.txt
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.opus
+*.aac
+*.lrc
